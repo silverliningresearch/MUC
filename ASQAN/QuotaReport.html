@@ -129,10 +129,14 @@
         // Primary server with token
         interviewStatsUrl = `${dataSourceBase}/${prj}/interview_statistics_asq.js?token=${userToken}`;
         quotaTimeOriginUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Time_Origin.js?token=${userToken}`;
+        locationCountUrl = `${dataSourceBase}/${prj}/location_count.js?token=${userToken}`;
+        gateInfoUrl = `${dataSourceBase}/${prj}/MUC_Gate_Info_arr.js?token=${userToken}`;
       } else {
         // Fallback GitHub repository without token
         interviewStatsUrl = `${dataSourceBase}/${prj}/interview_statistics_asq.js`;
         quotaTimeOriginUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Time_Origin.js`;
+        locationCountUrl = `${dataSourceBase}/${prj}/location_count.js`;
+        gateInfoUrl = `${dataSourceBase}/${prj}/MUC_Gate_Info_arr.js`;
       }
 
       // Load remote data scripts via fetch+eval to bypass MIME type restriction
@@ -140,6 +144,8 @@
         console.log('Loading script:', interviewStatsUrl);
         await fetchAndEval(interviewStatsUrl);
         await fetchAndEval(quotaTimeOriginUrl);
+        await fetchAndEval(locationCountUrl);
+        await fetchAndEval(gateInfoUrl);
 
         console.log('Remote data scripts loaded successfully');
 
@@ -226,7 +232,7 @@
         //define header
         data.addColumn('string', 'Time of Day-Origin');
         data.addColumn('string', 'Time of Day');
-        data.addColumn('string', 'Dest');
+        data.addColumn('string', 'Origin');
         data.addColumn('number', 'Remaining Flights');
         data.addColumn('number', 'Quota');
         data.addColumn('number', 'Collected');
@@ -261,10 +267,10 @@
 
         //create fiter
         var options = {
-          'filterColumnLabel': 'Dest',
-          "ui": {"label": "Destination:", 
+          'filterColumnLabel': 'Origin',
+          "ui": {"label": "Origin:",
                 "labelStacking": 'horizotal',
-                "caption": "Select Destination",
+                "caption": "Select Origin",
                 }
         };
         

@@ -1,15 +1,13 @@
 <html>
     <head>
 		<title>Daily plan - MUC ASQ Departures Survey</title>
-    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="images/favicon.svg">
     
     <script src="data/MUC_departures_flight_list.js"></script>		
 
     <script src="scripts/PrepareData_ASQ.js"></script>
     <script src="scripts/CalculateData_ASQ.js"></script>
     
-    <script type="text/javascript" src="https://silverliningresearch.github.io/daily_plan_data_sur_v3/MUC_PEIAB/MUC_Gate_Info.js"></script>
-
     <style>
       .table-font {
         font-size: 16px;
@@ -112,12 +110,14 @@
         quotaAirlineDestUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Airline_Dest.js?token=${userToken}`;
         quotaAirlineUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Airlines.js?token=${userToken}`;
         quotaDestUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Dest.js?token=${userToken}`;
+        gateInfoUrl = `${dataSourceBase}/${prj}/MUC_Gate_Info.js?token=${userToken}`;
       } else {
         // Fallback GitHub repository without token
         interviewStatsUrl = `${dataSourceBase}/${prj}/interview_statistics_asq.js`;
         quotaAirlineDestUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Airline_Dest.js`;
         quotaAirlineUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Airlines.js`;
         quotaDestUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Dest.js`;
+        gateInfoUrl = `${dataSourceBase}/${prj}/MUC_Gate_Info.js`;
       }
 
       // Load remote data scripts via fetch+eval to bypass MIME type restriction
@@ -127,6 +127,7 @@
         await fetchAndEval(quotaAirlineDestUrl);
         await fetchAndEval(quotaAirlineUrl);
         await fetchAndEval(quotaDestUrl);
+        await fetchAndEval(gateInfoUrl);
 
         console.log('Remote data scripts loaded successfully');
 

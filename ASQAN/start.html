@@ -93,7 +93,7 @@
       }
       p.sub .flag { background: var(--low-bg); color: var(--low-fg); font-weight: bold; padding: 0 4px; }
 
-      .src { font-weight: normal; font-size: 14px; color: var(--muted); font-family: Arial, Helvetica, sans-serif; }
+      .src { font-weight: normal; font-size: 14px; color: var(--red); font-family: Arial, Helvetica, sans-serif; }
 
       .chip {
         display: inline-block;
@@ -193,7 +193,7 @@
     // Load data scripts based on configuration
     async function loadDataScripts() {
       // Build URLs with or without token
-      let interviewStatsUrl, flightListUrl, quotaAirlineDestUrl,  quotaAirlineUrl,  quotaDestUrl;
+      let interviewStatsUrl, flightListUrl, quotaAirlineDestUrl,  quotaAirlineUrl,  quotaDestUrl, gateInfoUrl;
       let quotaDataUrl, invalidCasesUrl, quotaTimeOriginUrl, locationCountUrl;
 
       if (requiresToken && userToken) {
@@ -201,11 +201,13 @@
         interviewStatsUrl = `${dataSourceBase}/${prj}/interview_statistics_asq.js?token=${userToken}`;
         quotaTimeOriginUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Time_Origin.js?token=${userToken}`;
         locationCountUrl = `${dataSourceBase}/${prj}/location_count.js?token=${userToken}`;
+        gateInfoUrl = `${dataSourceBase}/${prj}/MUC_Gate_Info_arr.js?token=${userToken}`;
       } else {
         // Fallback GitHub repository without token
         interviewStatsUrl = `${dataSourceBase}/${prj}/interview_statistics_asq.js`;
         quotaTimeOriginUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Time_Origin.js`;
         locationCountUrl = `${dataSourceBase}/${prj}/location_count.js`;
+        gateInfoUrl = `${dataSourceBase}/${prj}/MUC_Gate_Info_arr.js`;
       }
 
       // Load remote data scripts via fetch+eval to bypass MIME type restriction
@@ -214,6 +216,7 @@
         await fetchAndEval(interviewStatsUrl);
         await fetchAndEval(quotaTimeOriginUrl);
         await fetchAndEval(locationCountUrl);
+        await fetchAndEval(gateInfoUrl);
 
         console.log('Remote data scripts loaded successfully');
 
@@ -303,11 +306,21 @@
         var rows = CalculateLocationReport_asq();
         for (var i = 0; i < rows.length; i++) {
           var r = rows[i];
-          data.addRows([[r.Location,
-            percentText_asq(r["Baggage belts"], r.Interviews),
+
+          if (r.Location === "T1-A/E03" || r.Location === "T1-A/E04"){
+            data.addRows([[r.Location,
+            "N/A",
             percentText_asq(r.Exit, r.Interviews),
             percentText_asq(r.Landside, r.Interviews),
             r.Interviews]]);
+          }
+          else {
+            data.addRows([[r.Location,
+              percentText_asq(r["Baggage belts"], r.Interviews),
+              percentText_asq(r.Exit, r.Interviews),
+              percentText_asq(r.Landside, r.Interviews),
+              r.Interviews]]);
+          }
         }
         data.addRows([["Soft target", "50%", "25%", "25%", null]]);
 
@@ -337,6 +350,8 @@
         data.addColumn('string', 'Date');
         data.addColumn('string', 'Time');
         data.addColumn('number', 'TER');
+        data.addColumn('string', 'Gate Area');
+        data.addColumn('string', 'Gate');
         data.addColumn('string', 'Origin Airport');
         data.addColumn('string', 'Flight');
         data.addColumn('string', 'Timeband');
@@ -359,6 +374,8 @@
             row.DateID,
             row.Time,
             Number(row.TER),
+            row.GateArea,
+            row.Gate,
             origin,
             row.Flight,
             timeband,
@@ -403,6 +420,21 @@
           'controlType': 'CategoryFilter',
           'containerId': 'filterDate_div',
           'options': filterDateOptions
+        });
+
+        // Gate Area filter
+        var filterGateAreaOptions = {
+          'filterColumnLabel': 'Gate Area',
+          "ui": {
+                "label": '',
+                "labelStacking": 'horizontal',
+                "caption": "Select Gate Area",
+                }
+        }
+        var filterGateArea = new google.visualization.ControlWrapper({
+          'controlType': 'CategoryFilter',
+          'containerId': 'filterGateArea_div',
+          'options': filterGateAreaOptions
         });
 
         // Terminal filter
@@ -489,11 +521,12 @@
           }
         });
 
-        dashboard.bind([filterDate, filterTerminal, filterOrigin, filterTimeband, filterCompleted], tableChart);
+        dashboard.bind([filterDate, filterTerminal, filterGateArea, filterOrigin, filterTimeband, filterCompleted], tableChart);
 
+        var time_col = data.getColumnIndex('Time');
         var view = new google.visualization.DataView(data);
         view.setRows(data.getSortedRows([{column: 0}, {column: 1}]));
-        view.hideColumns([priority_col]); // Hide the Priority column in the table view
+        view.hideColumns([priority_col, time_col]); // Hide the Priority and Time columns in the table view
         dashboard.draw(view);
 
         //today status
@@ -579,6 +612,7 @@
       <!--Divs that will hold each control and chart-->
       <div id="filterDate_div"></div>
       <div id="filterTerminal_div"></div>
+      <div id="filterGateArea_div"></div>
       <div id="filterOrigin_div"></div>
       <div id="filterTimeband_div"></div>
       <div id="filterCompleted_div"></div>

@@ -18,9 +18,6 @@
 
     <script src="scripts/PrepareData_ASQ.js"></script>
     <script src="scripts/CalculateData_ASQ.js"></script>
-    
-    <!-- gate info -->
-    <script type="text/javascript" src="https://silverliningresearch.github.io/daily_plan_data_sur_v3/MUC_PEIAB/MUC_Gate_Info.js"></script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     
@@ -204,7 +201,7 @@
     // Load data scripts based on configuration
     async function loadDataScripts() {
       // Build URLs with or without token
-      let interviewStatsUrl, flightListUrl, quotaAirlineDestUrl,  quotaAirlineUrl,  quotaDestUrl;
+      let interviewStatsUrl, flightListUrl, quotaAirlineDestUrl,  quotaAirlineUrl,  quotaDestUrl, gateInfoUrl;
       let quotaDataUrl, invalidCasesUrl, quotaTimeOriginUrl, locationCountUrl;
 
       if (requiresToken && userToken) {
@@ -213,12 +210,14 @@
         quotaAirlineDestUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Airline_Dest.js?token=${userToken}`;
         quotaAirlineUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Airlines.js?token=${userToken}`;
         quotaDestUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Dest.js?token=${userToken}`;
+        gateInfoUrl = `${dataSourceBase}/${prj}/MUC_Gate_Info.js?token=${userToken}`;
       } else {
         // Fallback GitHub repository without token
         interviewStatsUrl = `${dataSourceBase}/${prj}/interview_statistics_asq.js`;
         quotaAirlineDestUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Airline_Dest.js`;
         quotaAirlineUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Airlines.js`;
         quotaDestUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Dest.js`;
+        gateInfoUrl = `${dataSourceBase}/${prj}/MUC_Gate_Info.js`;
       }
 
       // Load remote data scripts via fetch+eval to bypass MIME type restriction
@@ -228,6 +227,7 @@
         await fetchAndEval(quotaAirlineDestUrl);
         await fetchAndEval(quotaAirlineUrl);
         await fetchAndEval(quotaDestUrl);
+        await fetchAndEval(gateInfoUrl);
 
         console.log('Remote data scripts loaded successfully');
 
@@ -640,9 +640,9 @@
     <div id="dashboard_div">
       <!--Divs that will hold each control and chart-->
       <!-- <div id="filter_survey"></div> -->
+      <div id="filter_date" style="font-size: 15px"> </div>
       <div id="filter_terminal"></div>
       <div id="filter_gate" style="font-size: 15px"> </div>
-      <div id="filter_date" style="font-size: 15px"> </div>
       <div id="filter_quota_completed" style="font-size: 15px"> </div>
 
       </br>

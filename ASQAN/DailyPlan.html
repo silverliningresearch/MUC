@@ -4,6 +4,7 @@
     <link rel="icon" type="image/x-icon" href="images/favicon.svg">
   
     <script src="data/MUC_arrivals_flight_list.js"></script>
+
   
     <style>
       .table-font {
@@ -106,10 +107,14 @@
         // Primary server with token
         interviewStatsUrl = `${dataSourceBase}/${prj}/interview_statistics_asq.js?token=${userToken}`;
         quotaTimeOriginUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Time_Origin.js?token=${userToken}`;
+        locationCountUrl = `${dataSourceBase}/${prj}/location_count.js?token=${userToken}`;
+        gateInfoUrl = `${dataSourceBase}/${prj}/MUC_Gate_Info_arr.js?token=${userToken}`;
       } else {
         // Fallback GitHub repository without token
         interviewStatsUrl = `${dataSourceBase}/${prj}/interview_statistics_asq.js`;
         quotaTimeOriginUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Time_Origin.js`;
+        locationCountUrl = `${dataSourceBase}/${prj}/location_count.js`;
+        gateInfoUrl = `${dataSourceBase}/${prj}/MUC_Gate_Info_arr.js`;
       }
 
       // Load remote data scripts via fetch+eval to bypass MIME type restriction
@@ -117,6 +122,8 @@
         console.log('Loading script:', interviewStatsUrl);
         await fetchAndEval(interviewStatsUrl);
         await fetchAndEval(quotaTimeOriginUrl);
+        await fetchAndEval(locationCountUrl);
+        await fetchAndEval(gateInfoUrl);
 
         console.log('Remote data scripts loaded successfully');
 
@@ -210,6 +217,9 @@
         //define header
         data.addColumn('string', 'Date');
         data.addColumn('string', 'Time');
+        data.addColumn('number', 'TER');
+        data.addColumn('string', 'Gate Area');
+        data.addColumn('string', 'Gate');
         data.addColumn('string', 'Time of Day-Origin');
         data.addColumn('string', 'Flight');
         data.addColumn('string', 'From');
@@ -238,6 +248,9 @@
             data.addRows([[
                 row.DateID, 
                 row.Time, 
+                Number(row.TER),
+                row.GateArea,
+                row.Gate,
                 row.Time_of_Day_Origin, 
                 row.Flight, row.Dest, 
                 Number(row.remaining_flights), Number(row.Quota), Number(row.Completed), 
@@ -274,10 +287,10 @@
 
        //create fiter
        var options_Terminal = {
-          'filterColumnLabel': 'From',
+          'filterColumnLabel': 'TER',
           "ui": {"label": "", 
                 "labelStacking": 'horizotal',
-                "caption": "Select Origin:",
+                "caption": "Select Terminal:",
                 }
         };
 
@@ -285,6 +298,34 @@
           'controlType': 'CategoryFilter',
           'containerId': 'filter_terminal',
           'options': options_Terminal
+        });
+
+        var options_Origin = {
+          'filterColumnLabel': 'From',
+          "ui": {"label": "", 
+                "labelStacking": 'horizotal',
+                "caption": "Select Origin:",
+                }
+        };
+
+        var tableFilter_Origin = new google.visualization.ControlWrapper({
+          'controlType': 'CategoryFilter',
+          'containerId': 'filter_origin',
+          'options': options_Origin
+        });
+
+        var filterGateAreaOptions = {
+          'filterColumnLabel': 'Gate Area',
+          "ui": {
+                "label": '',
+                "labelStacking": 'horizontal',
+                "caption": "Select Gate Area",
+                }
+        }
+        var tableFilter_GateArea = new google.visualization.ControlWrapper({
+          'controlType': 'CategoryFilter',
+          'containerId': 'filter_gatearea',
+          'options': filterGateAreaOptions
         });
 
         var options_date = {
@@ -313,7 +354,7 @@
           }
         });
 
-        dashboard.bind([tableFilter_Terminal, tableFilter_date], tableChart);
+        dashboard.bind([tableFilter_Terminal, tableFilter_date, tableFilter_GateArea, tableFilter_Origin], tableChart);
 
         // Keep scroll position: table redraw empties its div, page shrinks, browser jumps up.
         // Capture phase runs before Google's own handlers, so scrollY is the pre-jump value.
@@ -327,8 +368,9 @@
           if (savedScrollY !== null) window.scrollTo(0, savedScrollY);
         });
 
+        var time_col = data.getColumnIndex('Time');
         var view = new google.visualization.DataView(data);
-        view.hideColumns([priority_col, priority_col-1]); //unncessary columns: Date_Time & priority
+        view.hideColumns([priority_col, priority_col-1, time_col]); //unncessary columns: Date_Time & priority
         //document.getElementById("filter_div").style.display = "none";
         dashboard.draw(view);
 
@@ -352,8 +394,10 @@
 
     <div id="dashboard_div">
       <!--Divs that will hold each control and chart-->
-      <div id="filter_terminal"></div>
       <div id="filter_date"></div>
+      <div id="filter_terminal"></div>
+      <div id="filter_gatearea"></div>
+      <div id="filter_origin"></div>
 
       </br>
 

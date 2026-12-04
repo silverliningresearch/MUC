@@ -45,6 +45,7 @@ function initCurrentTimeVars_asq() {
 
   currentYear = year;
   currentMonth = month; //[month, year].join('-');;
+  currentYearMonth = [year, month].join('-');
   currentQuarter = getQuarterFromMonth_asq(currentMonth, currentYear);
 
   //////////
@@ -67,10 +68,10 @@ function initCurrentTimeVars_asq() {
     }
   }
 
-  switch(currentMonth) {
-    case "01":
-    case "02":
-    case "03":
+  switch(currentYearMonth) {
+    case "2026-01":
+    case "2026-02":
+    case "2026-03":
     default:
       total_quota_month_asq = 300; 
       break;

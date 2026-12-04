@@ -44,6 +44,7 @@ function initCurrentTimeVars_asq() {
 
   currentYear = year;
   currentMonth = month; //[month, year].join('-');;
+  currentYearMonth = [year, month].join('-');
   currentQuarter = getQuarterFromMonth_asq(currentMonth, currentYear);
 
   //////////
@@ -71,16 +72,17 @@ function initCurrentTimeVars_asq() {
     }
   }
 
-  switch(currentMonth) {
-    case "01":
-    case "02":
-    case "03":
+  switch(currentYearMonth) {
+    case "2026-01":
+    case "2026-02":
+    case "2026-03":
     default:
       total_quota_month_asq = 300; 
       break;
   }
  
   switch(currentQuarter) {
+    case "2026-Q4":
     default:
       total_quota_asq = 900; 
       break;
@@ -115,6 +117,7 @@ function prepareInterviewData_asq() {
   
   var interview_data_asq_temp  = JSON.parse(interview_statistics_asq);
   var flight_list_temp  = JSON.parse(MUC_arrivals_Flight_List_Raw);
+  var gate_info  = JSON.parse(MUC_Gate_Info_arr);
     
   initCurrentTimeVars_asq();	
   
@@ -218,7 +221,7 @@ function prepareInterviewData_asq() {
       }	
       //only get today & not departed flight
       if (((currentDateID == flight.DateID) && notDeparted_asq(flight.Time))
-          || (nextDateID == flight.DateID)
+          || (flight.DateID > currentDateID)
         )
       { 
         flight.Date_Time = flight.Date.substring(6,10) + flight.Date.substring(3,5) + flight.Date.substring(0,2) + flight.Time;
@@ -235,6 +238,17 @@ function prepareInterviewData_asq() {
 
   for (i = 0; i < today_flight_list_asq.length; i++) {
     let flight = today_flight_list_asq[i];
+
+    //get gate info
+    for (j = 0; j < gate_info.length; j++) {
+      let gate = gate_info[j];
+      if ((gate.Flight == flight.Flight) && (gate.Date == flight.Date))
+      {
+        flight.GateArea = gate.GateArea;
+        flight.Gate = gate.Gate;
+        break;
+      }
+    }
 
     for (j = 0; j < time_of_day_origin_quota_asq.length; j++) {
       let quota = time_of_day_origin_quota_asq[j];

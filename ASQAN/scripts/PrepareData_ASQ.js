@@ -246,6 +246,7 @@ function prepareInterviewData_asq() {
       {
         flight.GateArea = gate.GateArea;
         flight.Gate = gate.Gate;
+        flight.TerminalArea = gate.TerminalArea;
         break;
       }
     }

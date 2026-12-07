@@ -429,39 +429,35 @@ function CalculateLessFlights_asq() {
   //console.log("less_than_2_flights_list: ", less_than_2_flights_list);
 }
 
-var LOCATION_AREAS_ASQ = ["T1-A/E03", "T1-A/E04", "T1-B", "T1-C", "T1-D", "T1-E", "T2"]; // display order
-var EXIT_BELTS_ASQ = ["Baggage belts", "Exit", "Landside"];
+var quota_data_asq = [];
 var total_registered_month_asq;
 
-function CalculateLocationReport_asq() {
+function PrepareQuotaData_asq() {
   prepareLocationData_asq();
 
-  var areas = LOCATION_AREAS_ASQ.slice();
-  location_data_asq.forEach(function (r) {
-    if (areas.indexOf(r.Location) < 0) areas.push(r.Location); // unknown areas are shown at the end, not dropped. for debug
-  });
+  if (currentYearMonth == "2026-01") {
+    quota_data_asq = [];
+  }
+  else {
+    quota_data_asq = [
+      { Location: "T1-A/E03", Label: "T1-A E03",       Belt: null, Exit: 2,  Landside: 2 },
+      { Location: "T1-A/E04", Label: "T1-A E04",       Belt: null, Exit: 2,  Landside: 2 },
+      { Location: "T1-B",     Label: "T1-B (T1-Pier)", Belt: 24,   Exit: 8,  Landside: 8 },
+      { Location: "T1-C",     Label: "T1-C",           Belt: 0,    Exit: 0,  Landside: 0 },
+      { Location: "T1-D",     Label: "T1-D",           Belt: 10,   Exit: 5,  Landside: 5 },
+      { Location: "T1-E",     Label: "T1-E",           Belt: 10,   Exit: 5,  Landside: 5 },
+      { Location: "T2",       Label: "T2",             Belt: 106,  Exit: 53, Landside: 53 }
+    ];
+  }
 
-  var rows = areas.concat("Total").map(function (a) {
-    var row = { Location: a, Interviews: 0 };
-    EXIT_BELTS_ASQ.forEach(function (e) { row[e] = 0; });
-    return row;
-  });
-  var total = rows[rows.length - 1];
-
+  // subtract completed interviews from quota
+  total_registered_month_asq = 0;
   location_data_asq.forEach(function (r) {
     var n = parseInt(r.completed_interviews) || 0;
-    [rows[areas.indexOf(r.Location)], total].forEach(function (row) {
-      if (!(r.Exit_belt in row)) return;
-      row[r.Exit_belt] += n;
-      row.Interviews += n;
+    var key = (r.Exit_belt == "Baggage belts") ? "Belt" : r.Exit_belt;
+    total_registered_month_asq += n;
+    quota_data_asq.forEach(function (q) {
+      if (q.Location == r.Location && q[key] != null) q[key] -= n;
     });
   });
-
-  total_registered_month_asq = total.Interviews;
-  return rows;
-}
-
-// "51%", or "-" when the row has no interviews. Math.round matches location_percent.js.
-function percentText_asq(part, base) {
-  return base ? Math.round(100 * part / base) + "%" : "-";
 }

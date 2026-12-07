@@ -308,15 +308,9 @@
           return v === null ? "N/A" : String(Math.max(0, v));
         }
 
-        var belt_sum = 0, exit_sum = 0, land_sum = 0;
         quota_data_asq.forEach(function (q) {
-          var belt = Math.max(0, q.Belt || 0);
-          var exit = Math.max(0, q.Exit);
-          var land = Math.max(0, q.Landside);
-          belt_sum += belt; exit_sum += exit; land_sum += land;
-          data.addRow([q.Label, q.Belt == null ? "N/A" : text(belt), text(exit), text(land), text(belt + exit + land)]);
+          data.addRow([q.Label, q.Belt == null ? "N/A" : text(q.Belt), text(q.Exit), text(q.Landside), text(q.Total)]);
         });
-        data.addRow(["Total", text(belt_sum), text(exit_sum), text(land_sum), text(belt_sum + exit_sum + land_sum)]);
 
         var table = new google.visualization.Table(document.getElementById('terminal_table_div'));
         table.draw(data, {

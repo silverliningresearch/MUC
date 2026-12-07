@@ -440,13 +440,14 @@ function PrepareQuotaData_asq() {
   }
   else {
     quota_data_asq = [
-      { Location: "T1-A/E03", Label: "T1-A E03",       Belt: null, Exit: 2,  Landside: 2 },
-      { Location: "T1-A/E04", Label: "T1-A E04",       Belt: null, Exit: 2,  Landside: 2 },
-      { Location: "T1-B",     Label: "T1-B (T1-Pier)", Belt: 24,   Exit: 8,  Landside: 8 },
-      { Location: "T1-C",     Label: "T1-C",           Belt: 0,    Exit: 0,  Landside: 0 },
-      { Location: "T1-D",     Label: "T1-D",           Belt: 10,   Exit: 5,  Landside: 5 },
-      { Location: "T1-E",     Label: "T1-E",           Belt: 10,   Exit: 5,  Landside: 5 },
-      { Location: "T2",       Label: "T2",             Belt: 106,  Exit: 53, Landside: 53 }
+      { Location: "T1-A/E03", Label: "T1-A E03",       Belt: null, Exit: 2,  Landside: 2,  Total: 4 },
+      { Location: "T1-A/E04", Label: "T1-A E04",       Belt: null, Exit: 2,  Landside: 2,  Total: 4 },
+      { Location: "T1-B",     Label: "T1-B (T1-Pier)", Belt: 24,   Exit: 8,  Landside: 8,  Total: 40 },
+      { Location: "T1-C",     Label: "T1-C",           Belt: 0,    Exit: 0,  Landside: 0,  Total: 0 },
+      { Location: "T1-D",     Label: "T1-D",           Belt: 10,   Exit: 5,  Landside: 5,  Total: 20 },
+      { Location: "T1-E",     Label: "T1-E",           Belt: 10,   Exit: 5,  Landside: 5,  Total: 20 },
+      { Location: "T2",       Label: "T2",             Belt: 106,  Exit: 53, Landside: 53, Total: 212 },
+      { Location: "Total",    Label: "Total",          Belt: 150,  Exit: 75, Landside: 75, Total: 300 }
     ];
   }
 
@@ -457,7 +458,9 @@ function PrepareQuotaData_asq() {
     var key = (r.Exit_belt == "Baggage belts") ? "Belt" : r.Exit_belt;
     total_registered_month_asq += n;
     quota_data_asq.forEach(function (q) {
-      if (q.Location == r.Location && q[key] != null) q[key] -= n;
+      if (q.Location != r.Location && q.Location != "Total") return;
+      q.Total -= n;
+      if (q[key] != null) q[key] -= n;
     });
   });
 }

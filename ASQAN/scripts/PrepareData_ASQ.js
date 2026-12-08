@@ -28,6 +28,15 @@ var total_completed_percent_asq;
 var total_quota_completed_asq;
 var total_hard_quota_asq;
 
+var ARR_AREA_MAP_ASQ = {
+  "A": ["T1-A E03", "T1-A E04", "T1-B (T1-Pier)"],
+  "B": ["T1-B (T1-Pier)"],
+  "C": ["T1-C"],
+  "D": ["T1-D"],
+  "E": ["T1-E"],
+  "H": ["T2"]
+};
+
 /************************************/
 function initCurrentTimeVars_asq() {
   var today = new Date();
@@ -286,7 +295,11 @@ function prepareInterviewData_asq() {
        if (!hide_dest.includes(flight.Dest)) // from 2026-Q1
         {
           //if (flight.Dest == "AGP")  // testing
-          daily_plan_data_asq.push(flight);
+          // one row per Daily Plan area; "A" dupplicates to 3 rows
+          var areas = ARR_AREA_MAP_ASQ[flight.TerminalArea] || [flight.TerminalArea];
+          areas.forEach(function (area) {
+            daily_plan_data_asq.push(Object.assign({}, flight, { TerminalArea: area }));
+          });
         }
       }
     }

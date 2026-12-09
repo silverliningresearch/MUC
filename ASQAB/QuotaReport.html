@@ -3,7 +3,6 @@
 		<title>Quota Report - MUC ASQ Departures Survey</title>
     <link rel="icon" type="image/x-icon" href="images/favicon.svg">
     
-    <script src="data/MUC_departures_flight_list.js"></script>		
 
     <script src="scripts/PrepareData_ASQ.js"></script>
     <script src="scripts/CalculateData_ASQ.js"></script>
@@ -125,7 +124,7 @@
     async function loadDataScripts() {
       // Build URLs with or without token
       let interviewStatsUrl, flightListUrl, quotaAirlineDestUrl,  quotaAirlineUrl,  quotaDestUrl;
-      let quotaDataUrl, invalidCasesUrl, quotaTimeOriginUrl, locationCountUrl;
+      let quotaDataUrl, invalidCasesUrl, quotaTimeOriginUrl, locationCountUrl, gateInfoUrl;
 
       if (requiresToken && userToken) {
         // Primary server with token
@@ -134,6 +133,7 @@
         quotaAirlineUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Airlines.js?token=${userToken}`;
         quotaDestUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Dest.js?token=${userToken}`;
         gateInfoUrl = `${dataSourceBase}/${prj}/MUC_Gate_Info.js?token=${userToken}`;
+        flightListUrl = `${dataSourceBase}/${prj}/MUC_departures_flight_list.js?token=${userToken}`;
       } else {
         // Fallback GitHub repository without token
         interviewStatsUrl = `${dataSourceBase}/${prj}/interview_statistics_asq.js`;
@@ -141,6 +141,7 @@
         quotaAirlineUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Airlines.js`;
         quotaDestUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Dest.js`;
         gateInfoUrl = `${dataSourceBase}/${prj}/MUC_Gate_Info.js`;
+        flightListUrl = `${dataSourceBase}/${prj}/MUC_departures_flight_list.js`;
       }
 
       // Load remote data scripts via fetch+eval to bypass MIME type restriction
@@ -151,6 +152,7 @@
         await fetchAndEval(quotaAirlineUrl);
         await fetchAndEval(quotaDestUrl);
         await fetchAndEval(gateInfoUrl);
+        await fetchAndEval(flightListUrl);
 
         console.log('Remote data scripts loaded successfully');
 

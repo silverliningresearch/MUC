@@ -4,7 +4,6 @@
     <meta name='viewport' content='width=device-width, initial-scale=1'>
     <title>ASQ Arrivals</title>
     <link rel="icon" type="image/x-icon" href="images/favicon.svg">
-    <script src="data/MUC_arrivals_flight_list.js"></script>
 
     <style>
       :root {
@@ -202,12 +201,14 @@
         quotaTimeOriginUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Time_Origin.js?token=${userToken}`;
         locationCountUrl = `${dataSourceBase}/${prj}/location_count.js?token=${userToken}`;
         gateInfoUrl = `${dataSourceBase}/${prj}/MUC_Gate_Info_arr.js?token=${userToken}`;
+        flightListUrl = `${dataSourceBase}/${prj}/MUC_arrivals_flight_list.js?token=${userToken}`;
       } else {
         // Fallback GitHub repository without token
         interviewStatsUrl = `${dataSourceBase}/${prj}/interview_statistics_asq.js`;
         quotaTimeOriginUrl = `${dataSourceBase}/${prj}/ASQ_Quota_Time_Origin.js`;
         locationCountUrl = `${dataSourceBase}/${prj}/location_count.js`;
         gateInfoUrl = `${dataSourceBase}/${prj}/MUC_Gate_Info_arr.js`;
+        flightListUrl = `${dataSourceBase}/${prj}/MUC_arrivals_flight_list.js`;
       }
 
       // Load remote data scripts via fetch+eval to bypass MIME type restriction
@@ -217,6 +218,7 @@
         await fetchAndEval(quotaTimeOriginUrl);
         await fetchAndEval(locationCountUrl);
         await fetchAndEval(gateInfoUrl);
+        await fetchAndEval(flightListUrl);
 
         console.log('Remote data scripts loaded successfully');
 

@@ -72,6 +72,12 @@ function initCurrentTimeVars_asq() {
     case "2026-01":
     case "2026-02":
     case "2026-03":
+    case "2026-12":
+    case "2027-01":
+    case "2027-02":
+    case "2027-03":
+      total_quota_month_asq = 900;
+      break;
     default:
       total_quota_month_asq = 300; 
       break;
@@ -106,8 +112,11 @@ function initCurrentTimeVars_asq() {
 
     case "2026-Q3":
     case "2026-Q4":      
-      total_quota_asq = 900;
-      break;   
+      total_quota_asq = 2700;
+      break; 
+    case "2027-Q1":
+      total_quota_asq = 2700;
+      break;  
       
       default:
       total_quota_asq = 900;

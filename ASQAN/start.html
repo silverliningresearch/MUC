@@ -116,7 +116,7 @@
     // Configuration for fallback system
     const CONFIG_URL = 'https://raw.githubusercontent.com/silverliningresearch/aptgateway/main/config.json?t=' + new Date().getTime();
     let prj ="MUC_ASQA";
-    
+
     // Global variables to store config and data sources
     let gatewayConfig = null;
     let dataSourceBase = '';
@@ -339,35 +339,38 @@
         data.addColumn('number', 'Completed');
         data.addColumn('number', 'Missing');
         data.addColumn('number', 'Completed %');
-        data.addColumn('string', 'Quota Completed?');
+        // data.addColumn('string', 'Quota Completed?');
         data.addColumn('number', 'Priority');
 
         for (i = 0; i < daily_plan_data_asq.length; i++) {
-          var row = daily_plan_data_asq[i];
+          if ((daily_plan_data_asq[i].Difference < 0))  //airline-dest still missing data
+          {
+            var row = daily_plan_data_asq[i];
 
-          var parts =  row.Time_of_Day_Origin.split("-");
-          var timeband = parts[0];
-          var origin = row.DestName;
+            var parts =  row.Time_of_Day_Origin.split("-");
+            var timeband = parts[0];
+            var origin = row.DestName;
 
-          data.addRows([
-          [
-            row.DateID,
-            row.Time,
-            String(row.TER),
-            row.TerminalArea,
-            //row.GateArea,
-            //row.Gate,
-            origin,
-            //row.Flight,
-            timeband,
-            Number(row.Quota),
-            Number(row.Completed),
-            Number(row.Difference),
-            Number(row.Completed_percent),
-            row.Quota_Completed,
-            Number(row.Priority)
-          ]
-          ]);
+            data.addRows([
+            [
+              row.DateID,
+              row.Time,
+              String(row.TER),
+              row.TerminalArea,
+              //row.GateArea,
+              //row.Gate,
+              origin,
+              //row.Flight,
+              timeband,
+              Number(row.Quota),
+              Number(row.Completed),
+              Number(row.Difference),
+              Number(row.Completed_percent),
+              // row.Quota_Completed,
+              Number(row.Priority)
+            ]
+            ]);
+          }
         }
 
           //highlight priority one
@@ -479,22 +482,22 @@
         });
 
         // Quota Completed filter
-        var filterCompletedOptions = {
-          'filterColumnLabel': 'Quota Completed?',
-          "ui": {
-                "label": '',
-                "labelStacking": 'horizontal',
-                "caption": "Select Quota Completed?",
-                }
-        }
-        var filterCompleted = new google.visualization.ControlWrapper({
-          'controlType': 'CategoryFilter',
-          'containerId': 'filterCompleted_div',
-          'options': filterCompletedOptions,
-          state: {
-              selectedValues: ['No']
-            }
-        });
+        // var filterCompletedOptions = {
+        //   'filterColumnLabel': 'Quota Completed?',
+        //   "ui": {
+        //         "label": '',
+        //         "labelStacking": 'horizontal',
+        //         "caption": "Select Quota Completed?",
+        //         }
+        // }
+        // var filterCompleted = new google.visualization.ControlWrapper({
+        //   'controlType': 'CategoryFilter',
+        //   'containerId': 'filterCompleted_div',
+        //   'options': filterCompletedOptions,
+        //   state: {
+        //       selectedValues: ['No']
+        //     }
+        // });
 
         // Table
         var tableChart = new google.visualization.ChartWrapper({
@@ -504,7 +507,7 @@
             'allowHtml': true,
             'width': '100%',
             'height': '100%',
-            'sort': 'disable',
+            // 'sort': 'disable',
             'showRowNumber': false,
             'cssClassNames': {
               'headerRow': 'table-font',
@@ -518,7 +521,9 @@
         });
 
         dashboard.bind([filterDate, filterTerminal, filterTerminalArea, //filterGateArea, 
-                        filterOrigin, filterTimeband, filterCompleted], tableChart);
+                        filterOrigin, filterTimeband, 
+                        // filterCompleted
+                      ], tableChart);
 
         var time_col = data.getColumnIndex('Time');
         var view = new google.visualization.DataView(data);
@@ -552,18 +557,18 @@
           " | Registration data updated at: " + registration_download_time_asq;
 
         //quarter status
-        var quarter_status = "ASQ Arrivals quarter (" + currentQuarter + "): Quota: " + total_quota_asq;
-        quarter_status += " - Completed: " + total_completed_asq;
-        quarter_status += " (" + total_completed_percent_asq + "%)";
-        quarter_status += " - Missing: " + Math.max(0, total_quota_asq - total_completed_asq);
-        document.getElementById("asq_quarter_status").innerHTML = quarter_status;
+        // var quarter_status = "ASQ Arrivals quarter (" + currentQuarter + "): Quota: " + total_quota_asq;
+        // quarter_status += " - Completed: " + total_completed_asq;
+        // quarter_status += " (" + total_completed_percent_asq + "%)";
+        // quarter_status += " - Missing: " + Math.max(0, total_quota_asq - total_completed_asq);
+        // document.getElementById("asq_quarter_status").innerHTML = quarter_status;
         
         // live data status
         var data_status = "Live data from the ASQ Survey in the SMT tool | SMT data updated at: " + download_time_asq;
         document.getElementById("data_status").innerHTML = data_status;
 
         // terminal title
-        var terminal_title = "<span class='badge'>2</span>Interview point by terminal area, " + currentMonth + "-" + currentYear + " (row %)";
+        var terminal_title = "<span class='badge'>2</span>Interview point by terminal area, " + currentMonth + "-" + currentYear + " (Number of interviews missing)";
         document.getElementById("terminal_title").innerHTML = terminal_title;
 
         // plan title
@@ -588,6 +593,10 @@
     <div style="text-align: center;">
         <button class="button" onclick="registerInterview()">Register a completed ASQ interview</button>
     </div>
+    <br>
+    <div style="text-align: center;">
+        <span>Please remember to register every single ASQ Arrivals interview. This MUST be done right after completing the interview.</span>
+    </div>
     <div class="bar"></div>
     <div>
       <p class="section-title" id="asq_today_status"></p>
@@ -595,13 +604,13 @@
       <p class="section-title" id="asq_month_status"></p>
       <p class="sub" id="register_status"></p>
 
-      <p class="section-title" id="asq_quarter_status"></p>
+      <!-- <p class="section-title" id="asq_quarter_status"></p> -->
       <p class="src" id="data_status"></p>
     </div>
 
     <div class="section-title" id="terminal_title"></div>
     <div id="terminal_table_div"></div>
-    <div class="small">Percentages are shares within each terminal area. Interviews per terminal area come from the Registration survey.</div>
+    <!-- <div class="small">Percentages are shares within each terminal area. Interviews per terminal area come from the Registration survey.</div> -->
 
 
     <div class="section-title" id="plan_title"></div>

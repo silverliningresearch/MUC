@@ -242,7 +242,7 @@ function CalculateAirportAirLineReport_asq() {
         if ((row.Priority == 1))
         {
           if ((row.remaining_flights <20) 
-              ||(is_the_last_month_of_Quarter_asq()) //dark red hightlight in the last month of the quarter
+              // ||(is_the_last_month_of_Quarter_asq()) //dark red hightlight in the last month of the quarter
              )
           {
             row.Priority = 2;

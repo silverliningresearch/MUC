@@ -558,7 +558,7 @@
         //today status
         var today_status = "ASQ Departures today (" + currentDate + "): Completed: " + total_completed_today_asq;
         // soft target
-        if (total_completed_today_asq < 20) today_status += " <span class='chip low'>Below soft target of 20 to 45 per day</span>";
+		if (total_completed_today_asq < 20) today_status += " <span class='chip low'>Below soft target of 20 to 45 per day</span>";
         else if (total_completed_today_asq > 45) today_status += " <span class='chip high'>Above soft target of 20 to 45 per day</span>";
         else today_status += " <span class='chip ok'>Within soft target of 20 to 45 per day</span>";
         document.getElementById("asq_today_status").innerHTML = today_status;
@@ -571,11 +571,11 @@
         document.getElementById("asq_month_status").innerHTML = month_status;
 
         //quarter status
-        var quarter_status = "ASQ Departures quarter (" + currentQuarter + "): Quota: " + total_quota_asq;
-        quarter_status += " - Completed: " + total_completed_asq;
-        quarter_status += " (" + total_completed_percent_asq + "%)";
-        quarter_status += " - Missing: " + Math.max(0, total_quota_asq - total_completed_asq);
-        document.getElementById("asq_quarter_status").innerHTML = quarter_status;
+        // var quarter_status = "ASQ Departures quarter (" + currentQuarter + "): Quota: " + total_quota_asq;
+        // quarter_status += " - Completed: " + total_completed_asq;
+        // quarter_status += " (" + total_completed_percent_asq + "%)";
+        // quarter_status += " - Missing: " + Math.max(0, total_quota_asq - total_completed_asq);
+        // document.getElementById("asq_quarter_status").innerHTML = quarter_status;
 
         // live data status
         document.getElementById("data_status").innerHTML = "Live data from the ASQ Survey in the SMT tool | SMT data updated at: " + download_time_asq;
@@ -627,7 +627,7 @@
     <div>
       <p class="section-title" id="asq_today_status"></p>
       <p class="section-title" id="asq_month_status"></p>
-      <p class="section-title" id="asq_quarter_status"></p>
+      <!-- <p class="section-title" id="asq_quarter_status"></p> -->
       <p class="src" id="data_status"></p>
     </div>
 

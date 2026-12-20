@@ -9831,7 +9831,845 @@
   "Dest": "ZRH",
   "Quota": 7,
   "Quarter": "2026-Q4"
+ },
+ 
+ 
+  {
+  "Dest": "ACE",
+  "Quota": 4,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "ADB",
+  "Quota": 10,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "AGA",
+  "Quota": 2,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "AGP",
+  "Quota": 9,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "AJR",
+  "Quota": 4,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "ALC",
+  "Quota": 4,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "AMM",
+  "Quota": 3,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "AMS",
+  "Quota": 65,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "ARN",
+  "Quota": 30,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "ASR",
+  "Quota": 1,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "ATH",
+  "Quota": 38,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "ATL",
+  "Quota": 8,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "AUH",
+  "Quota": 20,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "AYT",
+  "Quota": 13,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "BAH",
+  "Quota": 7,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "BCN",
+  "Quota": 48,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "BEG",
+  "Quota": 16,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "BER",
+  "Quota": 65,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "BGO",
+  "Quota": 1,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "BHX",
+  "Quota": 8,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "BIO",
+  "Quota": 16,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "BKK",
+  "Quota": 49,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "BLQ",
+  "Quota": 12,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "BLR",
+  "Quota": 11,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "BOM",
+  "Quota": 17,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "BOS",
+  "Quota": 12,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "BRE",
+  "Quota": 30,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "BRI",
+  "Quota": 5,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "BRS",
+  "Quota": 2,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "BRU",
+  "Quota": 42,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "BSL",
+  "Quota": 5,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "BUD",
+  "Quota": 24,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "BVC",
+  "Quota": 2,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "CAI",
+  "Quota": 13,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "CDG",
+  "Quota": 53,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "CGN",
+  "Quota": 32,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "CLJ",
+  "Quota": 13,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "CLT",
+  "Quota": 21,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "CMN",
+  "Quota": 3,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "CPH",
+  "Quota": 45,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "CPT",
+  "Quota": 11,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "CTA",
+  "Quota": 3,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "DAM",
+  "Quota": 3,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "DBV",
+  "Quota": 1,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "DEB",
+  "Quota": 5,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "DEL",
+  "Quota": 22,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "DEN",
+  "Quota": 18,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "DJE",
+  "Quota": 1,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "DOH",
+  "Quota": 25,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "DRS",
+  "Quota": 15,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "DUB",
+  "Quota": 26,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "DUS",
+  "Quota": 70,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "DXB",
+  "Quota": 47,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "DYU",
+  "Quota": 1,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "EDI",
+  "Quota": 4,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "ESB",
+  "Quota": 5,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "EWR",
+  "Quota": 21,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "FAO",
+  "Quota": 4,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "FCO",
+  "Quota": 47,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "FLR",
+  "Quota": 15,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "FMO",
+  "Quota": 21,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "FNC",
+  "Quota": 4,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "FRA",
+  "Quota": 99,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "FUE",
+  "Quota": 7,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "GOT",
+  "Quota": 21,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "GRU",
+  "Quota": 9,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "GRZ",
+  "Quota": 14,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "GVA",
+  "Quota": 18,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "HAJ",
+  "Quota": 29,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "HAM",
+  "Quota": 91,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "HAN",
+  "Quota": 5,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "HEL",
+  "Quota": 34,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "HER",
+  "Quota": 3,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "HKG",
+  "Quota": 7,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "HND",
+  "Quota": 20,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "HRG",
+  "Quota": 24,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "IAD",
+  "Quota": 17,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "IAH",
+  "Quota": 5,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "ICN",
+  "Quota": 9,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "IST",
+  "Quota": 37,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "IVL",
+  "Quota": 1,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "JED",
+  "Quota": 2,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "JFK",
+  "Quota": 11,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "JNB",
+  "Quota": 9,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "KEF",
+  "Quota": 8,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "KIX",
+  "Quota": 3,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "KRK",
+  "Quota": 18,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "KTT",
+  "Quota": 2,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "KWI",
+  "Quota": 3,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "LAX",
+  "Quota": 16,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "LCA",
+  "Quota": 10,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "LGW",
+  "Quota": 10,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "LHR",
+  "Quota": 94,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "LIN",
+  "Quota": 20,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "LIS",
+  "Quota": 37,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "LPA",
+  "Quota": 13,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "LUX",
+  "Quota": 11,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "LYS",
+  "Quota": 18,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "MAD",
+  "Quota": 49,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "MAN",
+  "Quota": 18,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "MCO",
+  "Quota": 4,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "MCT",
+  "Quota": 5,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "MEX",
+  "Quota": 9,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "MIA",
+  "Quota": 12,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "MLA",
+  "Quota": 18,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "MRS",
+  "Quota": 13,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "MXP",
+  "Quota": 19,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "NAP",
+  "Quota": 13,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "NCE",
+  "Quota": 15,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "OLB",
+  "Quota": 1,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "OMR",
+  "Quota": 3,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "OPO",
+  "Quota": 10,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "ORD",
+  "Quota": 21,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "ORK",
+  "Quota": 1,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "OSI",
+  "Quota": 1,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "OSL",
+  "Quota": 21,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "OTP",
+  "Quota": 16,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "PEK",
+  "Quota": 20,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "PMI",
+  "Quota": 26,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "PMO",
+  "Quota": 4,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "PRG",
+  "Quota": 18,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "PRN",
+  "Quota": 8,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "PUJ",
+  "Quota": 5,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "PVG",
+  "Quota": 16,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "RAK",
+  "Quota": 4,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "RIX",
+  "Quota": 9,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "RMF",
+  "Quota": 3,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "RSI",
+  "Quota": 1,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "RVN",
+  "Quota": 4,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "SAN",
+  "Quota": 7,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "SAW",
+  "Quota": 42,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "SEA",
+  "Quota": 6,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "SFO",
+  "Quota": 26,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "SGN",
+  "Quota": 4,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "SHJ",
+  "Quota": 8,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "SIN",
+  "Quota": 23,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "SKG",
+  "Quota": 12,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "SOF",
+  "Quota": 19,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "SPC",
+  "Quota": 2,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "SPU",
+  "Quota": 7,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "STN",
+  "Quota": 1,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "STR",
+  "Quota": 20,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "SVQ",
+  "Quota": 5,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "TAS",
+  "Quota": 1,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "TBS",
+  "Quota": 8,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "TFS",
+  "Quota": 15,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "TLL",
+  "Quota": 3,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "TLS",
+  "Quota": 18,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "TOS",
+  "Quota": 6,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "TPE",
+  "Quota": 8,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "TRN",
+  "Quota": 8,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "TSR",
+  "Quota": 12,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "TUN",
+  "Quota": 9,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "VCE",
+  "Quota": 14,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "VIE",
+  "Quota": 31,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "VLC",
+  "Quota": 7,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "VNO",
+  "Quota": 6,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "VRN",
+  "Quota": 10,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "WAW",
+  "Quota": 32,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "WDH",
+  "Quota": 5,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "WRO",
+  "Quota": 7,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "YUL",
+  "Quota": 8,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "YVR",
+  "Quota": 6,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "YYZ",
+  "Quota": 17,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "ZAD",
+  "Quota": 1,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "ZAG",
+  "Quota": 19,
+  "Quarter": "2027-Q1"
+ },
+ {
+  "Dest": "ZRH",
+  "Quota": 33,
+  "Quarter": "2027-Q1"
  }
+ 
 
 
 ]    
